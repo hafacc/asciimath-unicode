@@ -39,4 +39,16 @@ export const copy = {
     hotkeyMissing:
         "No shortcut set. Chrome skips it when another extension already uses the same keys.",
     hotkeyOpenSettings: "Change shortcut",
+    projectLinks: [
+        { label: "Support", url: "https://ascii.hafa.cc/support" },
+        { label: "Privacy", url: "https://ascii.hafa.cc/privacy" },
+        {
+            label: "Feedback",
+            url: "https://github.com/hafacc/asciimath-unicode/issues",
+        },
+        {
+            label: "Source code",
+            url: "https://github.com/hafacc/asciimath-unicode",
+        },
+    ],
 };

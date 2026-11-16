@@ -15,3 +15,15 @@
 </svelte:head>
 
 {@render children()}
+
+<footer
+    class="mx-auto flex max-w-240 flex-wrap justify-center gap-x-6 gap-y-2 px-4 pb-10 text-muted-foreground text-sm"
+>
+    {#each copy.footerLinks as link (link.url)}
+        <a
+            class="underline-offset-4 hover:text-foreground hover:underline"
+            href={link.url}
+            >{link.label}</a
+        >
+    {/each}
+</footer>

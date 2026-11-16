@@ -237,4 +237,17 @@
             </Section>
         </div>
     {/if}
+    <footer
+        class="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-muted-foreground"
+    >
+        {#each copy.projectLinks as link (link.url)}
+            <a
+                class="underline-offset-4 hover:text-foreground hover:underline"
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                >{link.label}</a
+            >
+        {/each}
+    </footer>
 </main>

@@ -1,6 +1,20 @@
-/** every string a visitor reads, and every link they can follow */
+/** every string a visitor reads outside the support and privacy pages, and every link they can follow */
 export const copy = {
     pageTitle: "Ascii Math Unicode",
+    homeLink: "Ascii Math Unicode",
+    supportEmail: "support@ascii.hafa.cc",
+    footerLinks: [
+        { label: "Support", url: "/support" },
+        { label: "Privacy", url: "/privacy" },
+        {
+            label: "Feedback",
+            url: "https://github.com/hafacc/asciimath-unicode/issues",
+        },
+        {
+            label: "Source code",
+            url: "https://github.com/hafacc/asciimath-unicode",
+        },
+    ],
     pageDescription:
         "Type ascii math and get unicode, in Chrome or anywhere on your Mac or Windows PC.",
     headline: "Type math, get unicode",
