@@ -4,6 +4,7 @@
     import { copy } from "../copy.ts";
     import Demo from "../demo.svelte";
     import { extensionFrames, keyboardFrames } from "../demo-frames.ts";
+    import Head from "../head.svelte";
     import Product from "../product.svelte";
 
     const products = [
@@ -11,6 +12,12 @@
         { ...copy.keyboard, frames: keyboardFrames },
     ];
 </script>
+
+<Head
+    path=""
+    title="{copy.pageTitle}: {copy.headline.toLowerCase()}"
+    description={copy.pageDescription}
+/>
 
 <div
     class="min-h-screen bg-[linear-gradient(var(--card),var(--background)_420px)]"

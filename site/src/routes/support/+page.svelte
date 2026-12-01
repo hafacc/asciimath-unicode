@@ -4,7 +4,11 @@
     import TextPage from "../../text-page.svelte";
 </script>
 
-<TextPage title="Support">
+<TextPage
+    title="Support"
+    path="support"
+    description="How to get help with the Ascii Math Unicode Chrome extension and keyboards, report a bug, or get math converting when nothing happens."
+>
     <p>
         Questions or problems with the Chrome extension or the keyboard? Email
         <a href="mailto:{copy.supportEmail}">{copy.supportEmail}</a>.

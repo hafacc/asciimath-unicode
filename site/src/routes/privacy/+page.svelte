@@ -4,7 +4,11 @@
     import TextPage from "../../text-page.svelte";
 </script>
 
-<TextPage title="Privacy">
+<TextPage
+    title="Privacy"
+    path="privacy"
+    description="What the Ascii Math Unicode Chrome extension, Mac and Windows keyboards, and this site do with your data. Nothing you type leaves your computer, and nothing tracks you."
+>
     <p>
         Ascii Math Unicode doesn't collect, keep or share anything about you or
         what you type. There are no accounts, ads, analytics or tracking. All

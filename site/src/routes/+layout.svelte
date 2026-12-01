@@ -6,12 +6,29 @@
     import { copy } from "../copy.ts";
 
     let { children }: { children: Snippet } = $props();
+
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: copy.pageTitle,
+        url: "https://ascii.hafa.cc/",
+        description: copy.pageDescription,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Chrome, macOS, Windows",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        sameAs: ["https://github.com/hafacc/asciimath-unicode"],
+        license:
+            "https://github.com/hafacc/asciimath-unicode/blob/main/LICENSE",
+    };
+    // the closing tag is split so it can't end this block
+    const jsonLdTag = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</${"script"}>`;
 </script>
 
 <svelte:head>
-    <title>{copy.pageTitle}</title>
-    <meta name="description" content={copy.pageDescription}>
     <link rel="icon" href={icon}>
+    <!-- biome-ignore lint/nursery/noSvelteAtHtmlTags: built from the constants above, not from input -->
+    {@html jsonLdTag}
 </svelte:head>
 
 {@render children()}
