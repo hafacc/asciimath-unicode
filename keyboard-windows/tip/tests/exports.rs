@@ -5,18 +5,15 @@ use std::path::PathBuf;
 use windows::Win32::System::LibraryLoader::{GetProcAddress, LoadLibraryW};
 use windows_core::{HSTRING, PCSTR, s};
 
-/// The library cargo built for this test: beside the test in `deps`, or one folder up once
-/// `cargo build` has run
+/// The library cargo built for this test: in the nearest folder above the test that has it,
+/// directly or in its `deps`
 fn library() -> PathBuf {
     let test = std::env::current_exe().expect("the test has a path");
-    let deps = test.parent().expect("the test is in a folder");
     let name = "asciimath_unicode_tip.dll";
-    let built = deps.parent().map(|profile| profile.join(name));
-    built
-        .into_iter()
-        .chain([deps.join(name)])
+    test.ancestors()
+        .flat_map(|folder| [folder.join(name), folder.join("deps").join(name)])
         .find(|path| path.is_file())
-        .unwrap_or_else(|| panic!("{name} is not in or above {}", deps.display()))
+        .unwrap_or_else(|| panic!("{name} is not in or above {}", test.display()))
 }
 
 fn is_exported(name: PCSTR) -> bool {

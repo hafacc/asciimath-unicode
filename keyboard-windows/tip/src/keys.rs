@@ -55,8 +55,7 @@ impl Pressed {
         let text = usize::try_from(count)
             .ok()
             .and_then(|count| buffer.get(..count))
-            .map(String::from_utf16_lossy)
-            .unwrap_or_default();
+            .map_or_default(String::from_utf16_lossy);
 
         // SAFETY: the function only reads what this thread last took from its message queue
         let time = unsafe { GetMessageTime() }.cast_unsigned();
