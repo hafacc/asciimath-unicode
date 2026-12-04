@@ -1,5 +1,9 @@
 //! The wasm binding the extension uses to convert ascii math to unicode.
 #![warn(clippy::pedantic, missing_docs)]
+#![allow(
+    clippy::float_cmp,
+    reason = "wasm-bindgen compares floats in the code it writes for enums"
+)]
 
 use asciimath_unicode::{Conf, Layout, SkinTone};
 use wasm_bindgen::prelude::wasm_bindgen;
