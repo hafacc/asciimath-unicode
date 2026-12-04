@@ -12,17 +12,28 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Picker(Copy.delimiter, selection: $delimiter) {
-                ForEach(DelimiterName.allCases, id: \.self) { name in
-                    Text(name.display).monospaced()
+            Section {
+                Picker(Copy.delimiter, selection: $delimiter) {
+                    ForEach(DelimiterName.allCases, id: \.self) { name in
+                        Text(name.display).monospaced()
+                    }
+                }
+                Toggle(Copy.pruneParens, isOn: $pruneParens)
+                Toggle(Copy.vulgarFractions, isOn: $vulgarFractions)
+                Toggle(Copy.scriptFractions, isOn: $scriptFractions)
+                Picker(Copy.skinTone, selection: $skinTone) {
+                    ForEach(SkinTone.allCases, id: \.self) { tone in
+                        Text(Copy.skinToneName(tone))
+                    }
                 }
             }
-            Toggle(Copy.pruneParens, isOn: $pruneParens)
-            Toggle(Copy.vulgarFractions, isOn: $vulgarFractions)
-            Toggle(Copy.scriptFractions, isOn: $scriptFractions)
-            Picker(Copy.skinTone, selection: $skinTone) {
-                ForEach(SkinTone.allCases, id: \.self) { tone in
-                    Text(Copy.skinToneName(tone))
+            Section {
+                HStack(spacing: 16) {
+                    ForEach(Copy.projectLinks, id: \.address) { link in
+                        if let url = URL(string: link.address) {
+                            Link(link.label, destination: url)
+                        }
+                    }
                 }
             }
         }

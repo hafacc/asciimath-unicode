@@ -18,6 +18,12 @@ enum Copy {
     static let updateDownload = "Download"
     static let updateLater = "Not now"
     static let updateDismiss = "OK"
+    static let projectLinks: [(label: String, address: String)] = [
+        ("Support", "https://ascii.hafa.cc/support"),
+        ("Privacy", "https://ascii.hafa.cc/privacy"),
+        ("Feedback", "https://github.com/hafacc/asciimath-unicode/issues"),
+        ("Source code", "https://github.com/hafacc/asciimath-unicode"),
+    ]
 
     static func updateAvailable(_ version: String) -> String {
         "Version \(version) of Ascii Math Unicode is available."

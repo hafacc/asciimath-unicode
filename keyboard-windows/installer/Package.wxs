@@ -15,7 +15,7 @@
     <MediaTemplate EmbedCab="yes" />
 
     <Property Id="ARPURLINFOABOUT" Value="https://ascii.hafa.cc" />
-    <Property Id="ARPHELPLINK" Value="https://ascii.hafa.cc" />
+    <Property Id="ARPHELPLINK" Value="https://ascii.hafa.cc/support" />
     <Property Id="ARPNOMODIFY" Value="1" />
 
     <!-- The library is loaded in nearly every running app. Left to itself, a silent install
