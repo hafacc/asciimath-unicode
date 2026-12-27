@@ -1,6 +1,7 @@
 //! Edit sessions, in which an app lets the keyboard read and change its text
 
 use crate::guard::guard;
+use crate::owner::OwnerThread;
 use crate::server::Alive;
 use std::mem::ManuallyDrop;
 use windows::Win32::Foundation::E_FAIL;
@@ -15,10 +16,10 @@ use windows::Win32::UI::TextServices::{
 use windows_core::{GUID, IUnknown, Interface, Result, implement};
 
 /// Runs a function once the app grants access to its text
-#[implement(ITfEditSession)]
+#[implement(ITfEditSession, Agile = false)]
 struct EditSession {
     /// What to do, given the cookie that proves access
-    edit: Box<dyn Fn(u32) -> Result<()>>,
+    edit: OwnerThread<Box<dyn Fn(u32) -> Result<()>>>,
     _alive: Alive,
 }
 
@@ -39,7 +40,7 @@ pub fn request(
     edit: impl Fn(u32) -> Result<()> + 'static,
 ) -> Result<()> {
     let session: ITfEditSession = EditSession {
-        edit: Box::new(edit),
+        edit: OwnerThread::new(Box::new(edit)),
         _alive: Alive::new(),
     }
     .into();

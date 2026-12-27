@@ -3,7 +3,7 @@
 use crate::guard::guard;
 use crate::ids::{DISPLAY_ATTRIBUTE, NAME};
 use crate::server::Alive;
-use std::cell::Cell;
+use std::sync::atomic::{AtomicU32, Ordering};
 use windows::Win32::Foundation::{E_INVALIDARG, E_NOTIMPL, E_POINTER, S_FALSE};
 use windows::Win32::UI::TextServices::{
     IEnumTfDisplayAttributeInfo, IEnumTfDisplayAttributeInfo_Impl, ITfDisplayAttributeInfo,
@@ -66,7 +66,7 @@ impl ITfDisplayAttributeInfo_Impl for Underline_Impl {
 #[implement(IEnumTfDisplayAttributeInfo)]
 pub struct Underlines {
     /// How many attributes have been listed or skipped
-    position: Cell<u32>,
+    position: AtomicU32,
     _alive: Alive,
 }
 
@@ -74,7 +74,7 @@ impl Underlines {
     /// A list that starts `position` attributes in
     pub fn new(position: u32) -> Self {
         Underlines {
-            position: Cell::new(position),
+            position: AtomicU32::new(position),
             _alive: Alive::new(),
         }
     }
@@ -82,7 +82,7 @@ impl Underlines {
 
 impl IEnumTfDisplayAttributeInfo_Impl for Underlines_Impl {
     fn Clone(&self) -> Result<IEnumTfDisplayAttributeInfo> {
-        guard(|| Ok(Underlines::new(self.position.get()).into()))
+        guard(|| Ok(Underlines::new(self.position.load(Ordering::Relaxed)).into()))
     }
 
     fn Next(
@@ -92,12 +92,13 @@ impl IEnumTfDisplayAttributeInfo_Impl for Underlines_Impl {
         fetched: *mut u32,
     ) -> Result<()> {
         guard(|| {
-            let listed = if count > 0 && self.position.get() == 0 && !attributes.is_null() {
+            let position = self.position.load(Ordering::Relaxed);
+            let listed = if count > 0 && position == 0 && !attributes.is_null() {
                 let attribute = underline(&DISPLAY_ATTRIBUTE)?;
                 // SAFETY: `attributes` is not null, and COM requires it to point to `count`
                 // slots to fill, of which there is at least one
                 unsafe { attributes.write(Some(attribute)) };
-                self.position.set(1);
+                self.position.store(1, Ordering::Relaxed);
                 1
             } else {
                 0
@@ -115,14 +116,15 @@ impl IEnumTfDisplayAttributeInfo_Impl for Underlines_Impl {
     }
 
     fn Reset(&self) -> Result<()> {
-        self.position.set(0);
+        self.position.store(0, Ordering::Relaxed);
         Ok(())
     }
 
     fn Skip(&self, count: u32) -> Result<()> {
-        let left = 1_u32.saturating_sub(self.position.get());
+        let position = self.position.load(Ordering::Relaxed);
+        let left = 1_u32.saturating_sub(position);
         self.position
-            .set(1.min(self.position.get().saturating_add(count)));
+            .store(1.min(position.saturating_add(count)), Ordering::Relaxed);
         if count <= left {
             Ok(())
         } else {
