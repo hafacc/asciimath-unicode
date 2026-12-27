@@ -19,12 +19,12 @@
 
 <div class="flex items-center gap-4 px-6 py-4.5">
     <label for={id} class="flex grow cursor-pointer flex-col gap-1">
-        <span class="font-medium text-[15px]">{label}</span>
+        <span class="text-[15px] font-medium">{label}</span>
         {#if detail !== undefined}
             <span
                 class={mono
-                    ? "font-mono text-[13px] text-muted-foreground"
-                    : "text-[13px] text-muted-foreground"}
+                    ? "text-muted-foreground font-mono text-[13px]"
+                    : "text-muted-foreground text-[13px]"}
             >
                 {detail}
             </span>

@@ -11,7 +11,7 @@
 <ToggleGroupPrimitive.Item
     data-slot="toggle-group-item"
     class={cn(
-        "inline-flex items-center justify-center border border-input outline-none transition-colors hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground",
+        "border-input hover:bg-accent focus-visible:ring-ring/50 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground inline-flex items-center justify-center border transition-colors outline-none focus-visible:ring-[3px]",
         className,
     )}
     {...rest}

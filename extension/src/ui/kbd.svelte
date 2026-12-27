@@ -11,7 +11,7 @@
 <kbd
     data-slot="kbd"
     class={cn(
-        "inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-input border-b-2 bg-background px-2 font-mono text-[13px]",
+        "border-input bg-background inline-flex h-7 min-w-7 items-center justify-center rounded-md border border-b-2 px-2 font-mono text-[13px]",
         className,
     )}
     {...rest}

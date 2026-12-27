@@ -42,6 +42,7 @@ export async function updateTabState(
         site !== undefined && isSiteEnabled(site),
         isRunningInTab(tabId),
     ]);
+    // biome-ignore lint/nursery/useNullishCoalescing: both are booleans, never nullish
     const enabled = siteOn || pageOn;
     await Promise.all([
         chrome.action.setIcon({

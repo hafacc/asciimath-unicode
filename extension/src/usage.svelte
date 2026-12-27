@@ -19,10 +19,10 @@
 </script>
 
 <section class="flex flex-col gap-3.5">
-    <h2 class="font-semibold text-[28px] tracking-tight">
+    <h2 class="text-[28px] font-semibold tracking-tight">
         {copy.usageHeading}
     </h2>
-    <p class="text-[15px] text-muted-foreground leading-relaxed">
+    <p class="text-muted-foreground text-[15px] leading-relaxed">
         {copy.usage}
     </p>
     <Textarea

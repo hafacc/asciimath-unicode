@@ -25,12 +25,12 @@
     <main class="mx-auto max-w-240 px-4 pt-24 pb-16 text-center">
         <img src={icon} alt="" class="mx-auto size-14">
         <h1
-            class="mt-6 text-balance font-semibold text-[clamp(40px,7vw,64px)] leading-tight tracking-tight"
+            class="mt-6 text-[clamp(40px,7vw,64px)] leading-tight font-semibold tracking-tight text-balance"
         >
             {copy.headline}
         </h1>
         <p
-            class="mx-auto mt-4 max-w-140 text-[19px] text-muted-foreground leading-normal"
+            class="text-muted-foreground mx-auto mt-4 max-w-140 text-[19px] leading-normal"
         >
             {copy.subhead}
         </p>

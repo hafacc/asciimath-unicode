@@ -14,10 +14,10 @@
     let { name, description, links, demo }: Props = $props();
 </script>
 
-<article class="flex flex-col gap-3 rounded-2xl border bg-card p-5 text-left">
+<article class="bg-card flex flex-col gap-3 rounded-2xl border p-5 text-left">
     {@render demo()}
-    <h2 class="mt-2 font-semibold text-xl">{name}</h2>
-    <p class="flex-1 text-muted-foreground leading-normal">{description}</p>
+    <h2 class="mt-2 text-xl font-semibold">{name}</h2>
+    <p class="text-muted-foreground flex-1 leading-normal">{description}</p>
     <div class="flex flex-wrap gap-2">
         {#each links as link (link.url)}
             <a class={buttonVariants()} href={link.url}>{link.label}</a>
