@@ -35,6 +35,8 @@ mod guard;
 #[cfg(windows)]
 mod keys;
 #[cfg(windows)]
+mod owner;
+#[cfg(windows)]
 mod registration;
 #[cfg(windows)]
 mod server;

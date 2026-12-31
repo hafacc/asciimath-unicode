@@ -5,11 +5,13 @@ use crate::edit;
 use crate::guard::guard;
 use crate::ids::DISPLAY_ATTRIBUTE;
 use crate::keys::Pressed;
+use crate::owner::OwnerThread;
 use crate::server::Alive;
 use crate::session::Session;
 use crate::stored;
 use keyboard_core::{Key, Outcome, Settings};
 use std::cell::{Cell, RefCell};
+use std::ops::Deref;
 use std::rc::Rc;
 use windows::Win32::Foundation::{E_POINTER, LPARAM, WPARAM};
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
@@ -45,9 +47,16 @@ struct Held {
     ITfKeyEventSink,
     ITfCompositionSink,
     ITfThreadMgrEventSink,
-    ITfDisplayAttributeProvider
+    ITfDisplayAttributeProvider,
+    Agile = false
 )]
 pub struct TextService {
+    state: OwnerThread<State>,
+    _alive: Alive,
+}
+
+/// What a [`TextService`] keeps between calls
+pub struct State {
     /// The thread's entry to the text services, while the keyboard is active
     thread_manager: RefCell<Option<ITfThreadMgr>>,
     /// The id Windows gave the keyboard for this thread
@@ -62,21 +71,30 @@ pub struct TextService {
     held: RefCell<Option<Held>>,
     /// The held text as it was last written to the document
     shown: RefCell<String>,
-    _alive: Alive,
+}
+
+impl Deref for TextService {
+    type Target = State;
+
+    fn deref(&self) -> &State {
+        &self.state
+    }
 }
 
 impl TextService {
     /// A text service that isn't active in any thread yet
     pub fn new() -> Self {
         TextService {
-            thread_manager: RefCell::new(None),
-            client_id: Cell::new(0),
-            focus_cookie: Cell::new(None),
-            underline_atom: Cell::new(None),
-            session: RefCell::new(Session::default()),
-            settings: Cell::new(Settings::default()),
-            held: RefCell::new(None),
-            shown: RefCell::new(String::new()),
+            state: OwnerThread::new(State {
+                thread_manager: RefCell::new(None),
+                client_id: Cell::new(0),
+                focus_cookie: Cell::new(None),
+                underline_atom: Cell::new(None),
+                session: RefCell::new(Session::default()),
+                settings: Cell::new(Settings::default()),
+                held: RefCell::new(None),
+                shown: RefCell::new(String::new()),
+            }),
             _alive: Alive::new(),
         }
     }
