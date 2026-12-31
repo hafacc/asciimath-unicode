@@ -1,25 +1,55 @@
 #!/bin/sh
-# Runs as root after the app is replaced. Replacing it makes the system forget the keyboard, so
-# the new copy registers it again and puts it back in the logged-in user's input menu, selected
-# if it was before. Then it starts the new copy, since the system's launcher fails to start a
-# replaced input method on its own. It never fails the install.
+# Runs as root after the app is replaced. The system's list of input sources, which only root
+# rewrites, still describes the old app, so the new copy registers itself as root, then as the
+# logged-in user puts the keyboard back in their input menu, selected if it was before, and
+# starts, since the system's launcher fails to start a replaced input method on its own.
+# Installer registers the app again once this script ends, so a background job repeats the
+# registering a few seconds after the installer's record of this install is written. It never
+# fails the install.
 identifier="cc.hafa.inputmethod.AsciiMathUnicode"
 app="/Library/Input Methods/AsciiMathUnicode.app"
+binary="$app/Contents/MacOS/AsciiMathUnicode"
 marker="${INSTALLER_TEMP:-}/$identifier.selected"
 target="$3"
+started="$(date +%s)"
 
-user="$(stat -f %Su /dev/console 2>/dev/null)"
-# only a session on the disk being installed to has a keyboard to fix
-if [ "$target" = "/" ] && [ -n "$user" ] && [ "$user" != "root" ] &&
-  [ "$user" != "loginwindow" ]; then
-  if [ -n "${INSTALLER_TEMP:-}" ] && [ -e "$marker" ]; then
-    set -- --install --select
+# only the disk being installed to has a keyboard to fix
+if [ "$target" = "/" ]; then
+  user="$(stat -f %Su /dev/console 2>/dev/null)"
+  if [ -n "$user" ] && [ "$user" != "root" ] && [ "$user" != "loginwindow" ]; then
+    uid="$(id -u "$user")"
   else
-    set -- --install
+    uid=""
   fi
-  uid="$(id -u "$user")"
-  launchctl asuser "$uid" sudo -u "$user" "$app/Contents/MacOS/AsciiMathUnicode" "$@"
-  launchctl asuser "$uid" sudo -u "$user" open -g "$app"
+
+  # registers as root, then installs as the user with the given arguments
+  refresh() {
+    "$binary" --register
+    if [ -n "$uid" ]; then
+      launchctl asuser "$uid" sudo -u "$user" "$binary" --install "$@"
+    fi
+  }
+
+  if [ -n "${INSTALLER_TEMP:-}" ] && [ -e "$marker" ]; then
+    refresh --select
+  else
+    refresh
+  fi
+  if [ -n "$uid" ]; then
+    launchctl asuser "$uid" sudo -u "$user" open -g "$app"
+  fi
+
+  (
+    for _ in $(seq 60); do
+      installed="$(pkgutil --pkg-info "$identifier" 2>/dev/null | sed -n 's/^install-time: //p')"
+      if [ "${installed:-0}" -ge "$started" ]; then
+        break
+      fi
+      sleep 1
+    done
+    sleep 5
+    refresh
+  ) </dev/null >/dev/null 2>&1 &
 fi
 if [ -n "${INSTALLER_TEMP:-}" ]; then
   rm -f "$marker"
