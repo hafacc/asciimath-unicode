@@ -4,24 +4,28 @@ public import Foundation
 public enum LaunchMode: Equatable, Sendable {
     /// Serve the input method, as when the system starts it.
     case serve
+    /// Register the keyboard with the system, then exit.
+    case register
     /// Register the keyboard with the system and enable it, selecting it too if `select`, then
     /// exit.
     case install(select: Bool)
-    /// `--install` followed by something it doesn't take.
+    /// `--register` or `--install` followed by something it doesn't take.
     case invalid
 
-    /// The arguments that ask for `install`.
-    public static let usage = "usage: AsciiMathUnicode --install [--select]"
+    /// The arguments that ask for `register` or `install`.
+    public static let usage = "usage: AsciiMathUnicode --register | --install [--select]"
 
     /// Reads the arguments after the program's name.
     ///
-    /// Anything that doesn't start with `--install` serves, since the system and Xcode pass
+    /// Anything that doesn't start with `--register` or `--install` serves, since the system and Xcode pass
     /// arguments of their own.
     public init(arguments: [String]) {
         switch arguments {
+        case ["--register"]: self = .register
         case ["--install"]: self = .install(select: false)
         case ["--install", "--select"]: self = .install(select: true)
-        case let arguments where arguments.first == "--install": self = .invalid
+        case let arguments where ["--register", "--install"].contains(arguments.first):
+            self = .invalid
         default: self = .serve
         }
     }
@@ -66,10 +70,24 @@ public struct InstallError: Error, Equatable, CustomStringConvertible {
 
 /// Registers the keyboard and puts it back in the input menu.
 ///
-/// Replacing the app's bundle makes the system forget its input source, which drops out of the
-/// input menu, and stops working if it was selected, until another is picked. The installer
-/// runs the new copy with `--install` to undo that.
+/// After the app's bundle is replaced, the system's list of input sources, which only root
+/// rewrites, still describes the old bundle, so the keyboard drops out of the input menu the
+/// next time a user's list is rebuilt from it. The installer runs the new copy with
+/// `--register` as root to update that list and with `--install` as the user to put the keyboard
+/// back.
 public enum InputSourceInstaller {
+    /// Registers the bundle at `bundleURL`.
+    ///
+    /// - Throws: `InstallError` if the system refuses it.
+    public static func register<System: InputSourceSystem>(
+        bundleURL: URL, system: System
+    ) throws(InstallError) {
+        let registered = system.register(bundleURL: bundleURL)
+        if registered != 0 {
+            throw InstallError(step: "registering \(bundleURL.path)", status: registered)
+        }
+    }
+
     /// Registers the bundle at `bundleURL`, enables its input sources and, if `select`, selects
     /// the first that can be.
     ///
@@ -77,10 +95,7 @@ public enum InputSourceInstaller {
     public static func install<System: InputSourceSystem>(
         bundleURL: URL, bundleIdentifier: String, select: Bool, system: System
     ) throws(InstallError) {
-        let registered = system.register(bundleURL: bundleURL)
-        if registered != 0 {
-            throw InstallError(step: "registering \(bundleURL.path)", status: registered)
-        }
+        try register(bundleURL: bundleURL, system: system)
         let sources = system.sources(bundleIdentifier: bundleIdentifier)
         if sources.isEmpty {
             throw InstallError(step: "finding the input source \(bundleIdentifier)", status: nil)

@@ -5,6 +5,15 @@ import KeyboardKit
 switch LaunchMode(arguments: Array(CommandLine.arguments.dropFirst())) {
 case .serve:
     break
+case .register:
+    do {
+        try InputSourceInstaller.register(
+            bundleURL: Bundle.main.bundleURL, system: CarbonInputSources())
+        exit(0)
+    } catch {
+        FileHandle.standardError.write(Data("error: \(error)\n".utf8))
+        exit(1)
+    }
 case .install(let select):
     do {
         try InputSourceInstaller.install(

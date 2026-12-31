@@ -32,7 +32,8 @@ Installing
 
 The package puts the app in `/Library/Input Methods`, for every user of the Mac.
 When it updates the app, it quits the running copy before replacing it and puts the keyboard back in your input menu, still selected if it was.
-To do that the installer runs the new app as you with `--install` (and `--select`), which registers the keyboard with the system and enables it, and then starts the new app as you, since macOS doesn't start a replaced keyboard by itself.
+To do that the installer runs the new app as root with `--register`, which updates the system-wide list of keyboards that macOS otherwise rewrites only at login, then as you with `--install` (and `--select`), which registers the keyboard for you and enables it, and then starts the new app as you, since macOS doesn't start a replaced keyboard by itself.
+Since Installer registers the app again after its scripts end, a background job repeats `--register` and `--install` a few seconds after the install finishes.
 It leaves a copy in your own `~/Library/Input Methods` alone; delete that one yourself, or there will be two.
 
 The package is made by `Installer/package.sh`, which the scheme runs after Archive.
