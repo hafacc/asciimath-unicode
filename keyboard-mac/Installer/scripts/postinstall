@@ -1,4 +1,25 @@
 #!/bin/sh
-# A running copy keeps serving the old code; the system starts the new one at the next key press.
-killall AsciiMathUnicode 2>/dev/null
+# Runs as root after the app is replaced. Replacing it makes the system forget the keyboard, so
+# the new copy registers it again and puts it back in the logged-in user's input menu, selected
+# if it was before. It never fails the install.
+identifier="cc.hafa.inputmethod.AsciiMathUnicode"
+app="/Library/Input Methods/AsciiMathUnicode.app"
+marker="${INSTALLER_TEMP:-}/$identifier.selected"
+target="$3"
+
+user="$(stat -f %Su /dev/console 2>/dev/null)"
+# only a session on the disk being installed to has a keyboard to fix
+if [ "$target" = "/" ] && [ -n "$user" ] && [ "$user" != "root" ] &&
+  [ "$user" != "loginwindow" ]; then
+  if [ -n "${INSTALLER_TEMP:-}" ] && [ -e "$marker" ]; then
+    set -- --install --select
+  else
+    set -- --install
+  fi
+  uid="$(id -u "$user")"
+  launchctl asuser "$uid" sudo -u "$user" "$app/Contents/MacOS/AsciiMathUnicode" "$@"
+fi
+if [ -n "${INSTALLER_TEMP:-}" ]; then
+  rm -f "$marker"
+fi
 exit 0

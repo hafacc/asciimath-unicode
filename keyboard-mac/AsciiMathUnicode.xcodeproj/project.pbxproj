@@ -27,6 +27,9 @@
 		D4E000000000000000000011 /* Updates.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E000000000000000000001 /* Updates.swift */; };
 		D4E000000000000000000012 /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E000000000000000000002 /* UpdateCheck.swift */; };
 		D4E000000000000000000013 /* UpdatesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E000000000000000000003 /* UpdatesTests.swift */; };
+		D4E000000000000000000014 /* Install.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E000000000000000000004 /* Install.swift */; };
+		D4E000000000000000000015 /* InputSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E000000000000000000005 /* InputSources.swift */; };
+		D4E000000000000000000016 /* InstallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E000000000000000000006 /* InstallTests.swift */; };
 		E5F000000000000000000011 /* uninstall.sh in Resources */ = {isa = PBXBuildFile; fileRef = E5F000000000000000000001 /* uninstall.sh */; };
 /* End PBXBuildFile section */
 
@@ -96,6 +99,9 @@
 		D4E000000000000000000001 /* Updates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updates.swift; sourceTree = "<group>"; };
 		D4E000000000000000000002 /* UpdateCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheck.swift; sourceTree = "<group>"; };
 		D4E000000000000000000003 /* UpdatesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdatesTests.swift; sourceTree = "<group>"; };
+		D4E000000000000000000004 /* Install.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Install.swift; sourceTree = "<group>"; };
+		D4E000000000000000000005 /* InputSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputSources.swift; sourceTree = "<group>"; };
+		D4E000000000000000000006 /* InstallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallTests.swift; sourceTree = "<group>"; };
 		E5F000000000000000000001 /* uninstall.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = uninstall.sh; path = Installer/uninstall.sh; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -167,6 +173,7 @@
 			isa = PBXGroup;
 			children = (
 				2300B7B4B609B67C6875D61A /* Delimiter.swift */,
+				D4E000000000000000000004 /* Install.swift */,
 				1835914704F8DC49F846C3F2 /* Settings.swift */,
 				D4E000000000000000000001 /* Updates.swift */,
 			);
@@ -177,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				FC72CCF18922E3FDA35777A4 /* Copy.swift */,
+				D4E000000000000000000005 /* InputSources.swift */,
 				419B4C91543AB9420ACBD25A /* InputController.swift */,
 				6003CCB9EDF1969352D6A954 /* main.swift */,
 				179037B9821CB452FAC8003D /* SettingsView.swift */,
@@ -206,6 +214,7 @@
 		A57F1FFC254FC408543FD501 /* KeyboardKitTests */ = {
 			isa = PBXGroup;
 			children = (
+				D4E000000000000000000006 /* InstallTests.swift */,
 				EBE94804F62A0B026C868465 /* SettingsTests.swift */,
 				D4E000000000000000000003 /* UpdatesTests.swift */,
 			);
@@ -532,6 +541,7 @@
 				256AE65A21A10AD9B94BA55B /* ComposerTests.swift in Sources */,
 				AC8F53439EB7729137FDBCC1 /* SettingsTests.swift in Sources */,
 				D4E000000000000000000013 /* UpdatesTests.swift in Sources */,
+				D4E000000000000000000016 /* InstallTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -542,6 +552,7 @@
 				684815DB782C683908614E7D /* Delimiter.swift in Sources */,
 				1A7FA797DA75BB2255868ADB /* Settings.swift in Sources */,
 				D4E000000000000000000011 /* Updates.swift in Sources */,
+				D4E000000000000000000014 /* Install.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -561,6 +572,7 @@
 				9BB526FD99084D8CC607A272 /* InputController.swift in Sources */,
 				9776F2861E025DDEE374A74B /* SettingsView.swift in Sources */,
 				D4E000000000000000000012 /* UpdateCheck.swift in Sources */,
+				D4E000000000000000000015 /* InputSources.swift in Sources */,
 				25F9DBE581AA1D6D2532F522 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

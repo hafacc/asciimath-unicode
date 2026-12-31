@@ -30,7 +30,9 @@ Installing
 4. Log out and back in.
 5. The first time, add it in System Settings › Keyboard › Text Input › Edit… › + (it is listed under English) and pick it from the input menu in the menu bar.
 
-The package puts the app in `/Library/Input Methods`, for every user of the Mac, and quits a running copy so the new one is used the next time you type.
+The package puts the app in `/Library/Input Methods`, for every user of the Mac.
+When it updates the app, it quits the running copy and puts the keyboard back in your input menu, still selected if it was, so the new one is used the next time you type.
+To do that the installer runs the new app as you with `--install` (and `--select`), which registers the keyboard with the system and enables it.
 It leaves a copy in your own `~/Library/Input Methods` alone; delete that one yourself, or there will be two.
 
 The package is made by `Installer/package.sh`, which the scheme runs after Archive.
