@@ -1,25 +1,10 @@
 #!/bin/sh
-# Runs as root after the app is replaced. Replacing it makes the system forget the keyboard, so
-# the new copy registers it again and puts it back in the logged-in user's input menu, selected
-# if it was before. It never fails the install.
-identifier="cc.hafa.inputmethod.AsciiMathUnicode"
+# Starts the new copy for the logged-in user, since the system's launcher fails to start a
+# replaced input method on its own.
 app="/Library/Input Methods/AsciiMathUnicode.app"
-marker="${INSTALLER_TEMP:-}/$identifier.selected"
-target="$3"
-
 user="$(stat -f %Su /dev/console 2>/dev/null)"
-# only a session on the disk being installed to has a keyboard to fix
-if [ "$target" = "/" ] && [ -n "$user" ] && [ "$user" != "root" ] &&
-  [ "$user" != "loginwindow" ]; then
-  if [ -n "${INSTALLER_TEMP:-}" ] && [ -e "$marker" ]; then
-    set -- --install --select
-  else
-    set -- --install
-  fi
+if [ "$3" = "/" ] && [ -n "$user" ] && [ "$user" != "root" ] && [ "$user" != "loginwindow" ]; then
   uid="$(id -u "$user")"
-  launchctl asuser "$uid" sudo -u "$user" "$app/Contents/MacOS/AsciiMathUnicode" "$@"
-fi
-if [ -n "${INSTALLER_TEMP:-}" ]; then
-  rm -f "$marker"
+  launchctl asuser "$uid" sudo -u "$user" open -g "$app"
 fi
 exit 0
