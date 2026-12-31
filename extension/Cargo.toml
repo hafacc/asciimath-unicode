@@ -11,5 +11,5 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-asciimath-unicode = "0.6.0"
+asciimath-unicode = "0.7.0"
 wasm-bindgen = "0.2"
