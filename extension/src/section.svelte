@@ -12,9 +12,9 @@
 
 <section class="flex flex-col gap-2.5">
     <h2
-        class="ml-1 font-medium text-[13px] text-muted-foreground uppercase tracking-[0.08em]"
+        class="text-muted-foreground ml-1 text-[13px] font-medium tracking-[0.08em] uppercase"
     >
         {title}
     </h2>
-    <div class="divide-y rounded-2xl border bg-card">{@render children()}</div>
+    <div class="bg-card divide-y rounded-2xl border">{@render children()}</div>
 </section>

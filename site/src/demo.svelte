@@ -33,12 +33,12 @@
 
 <div
     aria-hidden="true"
-    class="min-h-30 whitespace-pre-wrap break-all rounded-xl bg-accent px-4 py-5 font-mono text-[17px] leading-relaxed"
+    class="bg-accent min-h-30 rounded-xl px-4 py-5 font-mono text-[17px] leading-relaxed break-all whitespace-pre-wrap"
 >
     {frame?.plain}<span
-        class="underline decoration-2 decoration-primary underline-offset-[6px]"
+        class="decoration-primary underline decoration-2 underline-offset-[6px]"
         >{frame?.held}</span
     ><span
-        class="ml-px inline-block h-[1.1em] w-0.5 bg-primary align-text-bottom motion-safe:animate-pulse"
+        class="bg-primary ml-px inline-block h-[1.1em] w-0.5 align-text-bottom motion-safe:animate-pulse"
     ></span>
 </div>

@@ -4,14 +4,14 @@
 
     /** the classes of a button for each variant and size */
     export const buttonVariants = cva(
-        "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+        "focus-visible:ring-ring/50 inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50",
         {
             variants: {
                 variant: {
                     default:
                         "bg-primary text-primary-foreground hover:bg-primary/90",
                     outline:
-                        "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground",
+                        "border-input hover:bg-accent hover:text-accent-foreground border bg-transparent",
                 },
                 size: {
                     default: "h-9 px-4",

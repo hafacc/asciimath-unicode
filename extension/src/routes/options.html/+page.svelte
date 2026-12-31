@@ -111,17 +111,17 @@
 
 <main class="mx-auto flex max-w-280 flex-col gap-8 px-4 py-14 sm:px-8">
     <header class="flex flex-col gap-1.5">
-        <h1 class="font-semibold text-4xl tracking-tight">
+        <h1 class="text-4xl font-semibold tracking-tight">
             {copy.optionsTitle}
         </h1>
-        <span class="text-[15px] text-muted-foreground">
+        <span class="text-muted-foreground text-[15px]">
             {copy.optionsSubtitle}
         </span>
     </header>
     {#if repaired}
         <p
             role="alert"
-            class="rounded-xl border border-primary px-4 py-3 text-sm"
+            class="border-primary rounded-xl border px-4 py-3 text-sm"
         >
             {copy.optionsReadError}
         </p>
@@ -132,12 +132,12 @@
             <div class="flex flex-col gap-5">
                 <Section title={copy.sectionTurningOn}>
                     <div class="flex flex-wrap items-center gap-4 px-6 py-4.5">
-                        <span class="grow font-medium text-[15px]">
+                        <span class="grow text-[15px] font-medium">
                             {copy.hotkeyHeading}
                         </span>
                         {#if shortcut.keys === null}
                             <span
-                                class="basis-full text-[13px] text-muted-foreground"
+                                class="text-muted-foreground basis-full text-[13px]"
                             >
                                 {copy.hotkeyMissing}
                             </span>
@@ -169,7 +169,7 @@
                 </Section>
                 <Section title={copy.sectionTyping}>
                     <div class="flex flex-col gap-3.5 px-6 py-4.5">
-                        <span class="font-medium text-[15px]"
+                        <span class="text-[15px] font-medium"
                             >{copy.delimiter}</span
                         >
                         <ToggleGroup
@@ -209,7 +209,7 @@
                     />
                 {/each}
                 <div class="flex flex-col gap-3 px-6 py-4.5">
-                    <span class="font-medium text-[15px]">{copy.skinTone}</span>
+                    <span class="text-[15px] font-medium">{copy.skinTone}</span>
                     <ToggleGroup
                         aria-label={copy.skinTone}
                         bind:value={
@@ -227,7 +227,7 @@
                             <ToggleGroupItem
                                 value={tone}
                                 aria-label={copy.skinToneNames[tone]}
-                                class="size-11 rounded-xl text-[22px] data-[state=on]:border-2 data-[state=on]:bg-primary/15 data-[state=on]:text-foreground"
+                                class="data-[state=on]:bg-primary/15 data-[state=on]:text-foreground size-11 rounded-xl text-[22px] data-[state=on]:border-2"
                             >
                                 {skinToneEmoji[tone]}
                             </ToggleGroupItem>
@@ -238,11 +238,11 @@
         </div>
     {/if}
     <footer
-        class="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-muted-foreground"
+        class="text-muted-foreground flex flex-wrap gap-x-5 gap-y-2 text-[13px]"
     >
         {#each copy.projectLinks as link (link.url)}
             <a
-                class="underline-offset-4 hover:text-foreground hover:underline"
+                class="hover:text-foreground underline-offset-4 hover:underline"
                 href={link.url}
                 target="_blank"
                 rel="noreferrer"
