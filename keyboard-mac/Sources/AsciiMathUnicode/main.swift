@@ -1,5 +1,26 @@
 import Cocoa
 import InputMethodKit
+import KeyboardKit
+
+switch LaunchMode(arguments: Array(CommandLine.arguments.dropFirst())) {
+case .serve:
+    break
+case .install(let select):
+    do {
+        try InputSourceInstaller.install(
+            bundleURL: Bundle.main.bundleURL,
+            bundleIdentifier: Bundle.main.bundleIdentifier ?? "",
+            select: select,
+            system: CarbonInputSources())
+        exit(0)
+    } catch {
+        FileHandle.standardError.write(Data("error: \(error)\n".utf8))
+        exit(1)
+    }
+case .invalid:
+    FileHandle.standardError.write(Data("\(LaunchMode.usage)\n".utf8))
+    exit(2)
+}
 
 /// The connection apps type through, which the list of offered names shows through too.
 let server: IMKServer = {
