@@ -45,6 +45,12 @@ public protocol InputSourceSystem {
     func canEnable(_ source: Source) -> Bool
     /// Whether `source` can be selected.
     func canSelect(_ source: Source) -> Bool
+    /// Whether `source` is in the input menu.
+    func isEnabled(_ source: Source) -> Bool
+    /// Whether typing goes through `source`.
+    func isSelected(_ source: Source) -> Bool
+    /// Removes `source` from the input menu.
+    func disable(_ source: Source) -> Int32
     /// Adds `source` to the input menu.
     func enable(_ source: Source) -> Int32
     /// Makes `source` the one typing goes through.
@@ -91,6 +97,9 @@ public enum InputSourceInstaller {
     /// Registers the bundle at `bundleURL`, enables its input sources and, if `select`, selects
     /// the first that can be.
     ///
+    /// A source that is already enabled is disabled and enabled again, so that the input menu and
+    /// running apps read it anew, and one that was selected is selected again.
+    ///
     /// - Throws: `InstallError` for the first step that fails.
     public static func install<System: InputSourceSystem>(
         bundleURL: URL, bundleIdentifier: String, select: Bool, system: System
@@ -100,14 +109,21 @@ public enum InputSourceInstaller {
         if sources.isEmpty {
             throw InstallError(step: "finding the input source \(bundleIdentifier)", status: nil)
         }
+        let selectedBefore = sources.first(where: system.isSelected)
         for source in sources where system.canEnable(source) {
+            if system.isEnabled(source) {
+                let disabled = system.disable(source)
+                if disabled != 0 {
+                    throw InstallError(step: "disabling the input source", status: disabled)
+                }
+            }
             let enabled = system.enable(source)
             if enabled != 0 {
                 throw InstallError(step: "enabling the input source", status: enabled)
             }
         }
-        if select {
-            if let source = sources.first(where: system.canSelect) {
+        if select || selectedBefore != nil {
+            if let source = selectedBefore ?? sources.first(where: system.canSelect) {
                 let selected = system.select(source)
                 if selected != 0 {
                     throw InstallError(step: "selecting the input source", status: selected)

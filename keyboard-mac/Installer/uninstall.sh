@@ -39,6 +39,8 @@ main() {
 
   attempt killall AsciiMathUnicode
   rm -rf "$root/Library/Input Methods/AsciiMathUnicode.app"
+  # where the installer stages the app, left behind if an install stopped partway
+  rm -rf "$root/Library/Application Support/AsciiMathUnicode"
   attempt pkgutil --forget "$identifier"
   if $settings; then
     # under sudo the options are those of the user who called it, not root's

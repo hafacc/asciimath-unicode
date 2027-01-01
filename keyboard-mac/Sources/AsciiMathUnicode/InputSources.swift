@@ -22,6 +22,18 @@ struct CarbonInputSources: InputSourceSystem {
         flag(source, kTISPropertyInputSourceIsSelectCapable)
     }
 
+    func isEnabled(_ source: TISInputSource) -> Bool {
+        flag(source, kTISPropertyInputSourceIsEnabled)
+    }
+
+    func isSelected(_ source: TISInputSource) -> Bool {
+        flag(source, kTISPropertyInputSourceIsSelected)
+    }
+
+    func disable(_ source: TISInputSource) -> Int32 {
+        TISDisableInputSource(source)
+    }
+
     func enable(_ source: TISInputSource) -> Int32 {
         TISEnableInputSource(source)
     }

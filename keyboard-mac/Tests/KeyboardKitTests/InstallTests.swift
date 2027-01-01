@@ -8,10 +8,13 @@ private final class FakeSystem: InputSourceSystem {
         var name: String
         var enableCapable = true
         var selectCapable = true
+        var enabled = false
+        var selected = false
     }
 
     var installed: [Source]
     var registerStatus: Int32 = 0
+    var disableStatus: Int32 = 0
     var enableStatus: Int32 = 0
     var selectStatus: Int32 = 0
     var calls: [String] = []
@@ -36,6 +39,19 @@ private final class FakeSystem: InputSourceSystem {
 
     func canSelect(_ source: Source) -> Bool {
         source.selectCapable
+    }
+
+    func isEnabled(_ source: Source) -> Bool {
+        source.enabled
+    }
+
+    func isSelected(_ source: Source) -> Bool {
+        source.selected
+    }
+
+    func disable(_ source: Source) -> Int32 {
+        calls.append("disable \(source.name)")
+        return disableStatus
     }
 
     func enable(_ source: Source) -> Int32 {
@@ -95,6 +111,25 @@ private func install(_ system: FakeSystem, select: Bool) throws(InstallError) {
         ])
 }
 
+@Test func enabledSourcesAreDisabledBeforeBeingEnabled() throws {
+    let system = FakeSystem([.init(name: "on", enabled: true), .init(name: "off")])
+    try install(system, select: false)
+    #expect(
+        system.calls == [
+            "register /Library/Input Methods/AsciiMathUnicode.app", "sources \(identifier)",
+            "disable on", "enable on", "enable off",
+        ])
+}
+
+@Test func theSelectedSourceIsSelectedAgain() throws {
+    let system = FakeSystem([
+        .init(name: "mode", enabled: true),
+        .init(name: "other mode", enabled: true, selected: true),
+    ])
+    try install(system, select: false)
+    #expect(system.calls.last == "select other mode")
+}
+
 @Test func selectingPicksTheFirstSelectableSource() throws {
     let system = FakeSystem([
         .init(name: "method", selectCapable: false), .init(name: "mode"),
@@ -118,6 +153,12 @@ private func install(_ system: FakeSystem, select: Bool) throws(InstallError) {
 
     let missing = FakeSystem([])
     #expect(throws: InstallError.self) { try install(missing, select: false) }
+
+    let stuck = FakeSystem([.init(name: "keyboard", enabled: true)])
+    stuck.disableStatus = -3
+    let disableError = #expect(throws: InstallError.self) { try install(stuck, select: true) }
+    #expect(disableError?.status == -3)
+    #expect(!stuck.calls.contains("enable keyboard"))
 
     let disabled = FakeSystem([.init(name: "keyboard")])
     disabled.enableStatus = -1
