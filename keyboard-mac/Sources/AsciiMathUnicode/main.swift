@@ -14,18 +14,6 @@ case .register:
         FileHandle.standardError.write(Data("error: \(error)\n".utf8))
         exit(1)
     }
-case .install(let select):
-    do {
-        try InputSourceInstaller.install(
-            bundleURL: Bundle.main.bundleURL,
-            bundleIdentifier: Bundle.main.bundleIdentifier ?? "",
-            select: select,
-            system: CarbonInputSources())
-        exit(0)
-    } catch {
-        FileHandle.standardError.write(Data("error: \(error)\n".utf8))
-        exit(1)
-    }
 case .invalid:
     FileHandle.standardError.write(Data("\(LaunchMode.usage)\n".utf8))
     exit(2)
