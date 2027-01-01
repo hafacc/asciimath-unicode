@@ -5,6 +5,8 @@ import SwiftUI
 private enum CheckResult {
     case upToDate
     case available(Version)
+    /// A newer version than the one running is installed, and takes over at the next login.
+    case installed(Version)
     case failed
 }
 
@@ -41,6 +43,7 @@ private struct UpdateView: View {
         switch result {
         case .upToDate: Copy.updateUpToDate
         case .available(let version): Copy.updateAvailable(version.description)
+        case .installed(let version): Copy.updateInstalled(version.description)
         case .failed: Copy.updateFailed
         }
     }
@@ -63,16 +66,39 @@ enum UpdateCheck {
         }
     }
 
+    /// Whether a newer version than the one running is installed, waiting for the next login.
+    static var isWaitingForLogin: Bool {
+        if let running = runningVersion, let installed = installedVersion {
+            installed > running
+        } else {
+            false
+        }
+    }
+
+    private static var runningVersion: Version? {
+        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String).flatMap(Version.init)
+    }
+
+    // the installer replaces the app on disk while the old version keeps running
+    private static var installedVersion: Version? {
+        Version(bundleAt: Bundle.main.bundleURL) ?? runningVersion
+    }
+
     private static func check() async -> CheckResult {
-        let installed = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-        if let current = installed.flatMap(Version.init), let url = Updates.latestURL {
+        if let installed = installedVersion, let url = Updates.latestURL {
             var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData)
             request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
             do {
                 let (data, response) = try await URLSession.shared.data(for: request)
                 if (response as? HTTPURLResponse)?.statusCode == 200 {
                     let latest = try Updates.latestVersion(from: data)
-                    return latest > current ? .available(latest) : .upToDate
+                    if latest > installed {
+                        return .available(latest)
+                    } else if let running = runningVersion, installed > running {
+                        return .installed(installed)
+                    } else {
+                        return .upToDate
+                    }
                 } else {
                     return .failed
                 }

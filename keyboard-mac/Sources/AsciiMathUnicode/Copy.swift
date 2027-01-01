@@ -12,6 +12,7 @@ enum Copy {
     static let scriptFractions = "Write fractions with super- and subscripts, like ¹⁄₂"
     static let skinTone = "Skin tone for :emoji:"
     static let updateMenuItem = "Check for updates"
+    static let updateLogoutMenuItem = "Log out to finish updating"
     static let updateWindowTitle = "Ascii Math Unicode"
     static let updateUpToDate = "Ascii Math Unicode is up to date."
     static let updateFailed = "Couldn't check for updates"
@@ -27,6 +28,10 @@ enum Copy {
 
     static func updateAvailable(_ version: String) -> String {
         "Version \(version) of Ascii Math Unicode is available."
+    }
+
+    static func updateInstalled(_ version: String) -> String {
+        "Version \(version) of Ascii Math Unicode is installed. Log out and back in to finish updating."
     }
 
     static func skinToneName(_ tone: SkinTone) -> String {

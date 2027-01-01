@@ -29,7 +29,7 @@ Installing
 3. Open the package and follow the installer.
 4. The first time, add it in System Settings › Keyboard › Text Input › Edit… › + (it is listed under English) and pick it from the input menu in the menu bar. If it isn't listed, log out and back in once.
 
-An update takes effect at the next login; until then the old version keeps working.
+An update takes effect at the next login; until then the old version keeps working, and Check for updates in the input menu reads Log out to finish updating.
 macOS can't switch a running input method to a new version, and quitting it breaks the text fields already connected to it.
 
 The package puts the app in `/Library/Input Methods`, for every user of the Mac.
