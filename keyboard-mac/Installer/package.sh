@@ -15,13 +15,17 @@ in_xcode() {
 
 package() {
   set -e
-  root="$ARCHIVE_PRODUCTS_PATH"
-  app="$root/Library/Input Methods/AsciiMathUnicode.app"
+  root="$ARCHIVE_PRODUCTS_PATH/Library/Input Methods"
+  app="$root/AsciiMathUnicode.app"
   version="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist")"
   identifier="$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$app/Contents/Info.plist")"
   package="$output/AsciiMathUnicode-$version.pkg"
   work="$(mktemp -d)"
   trap 'rm -rf "$work"' EXIT
+
+  # Installer replaces a bundle with a new folder, which the system's launcher can't start until
+  # the user logs out, so the app goes to a staging folder that postinstall copies into place
+  staging="/Library/Application Support/AsciiMathUnicode/Install"
 
   # a relocatable bundle is installed over any other copy the system knows of, wherever it is
   pkgbuild --analyze --root "$root" "$work/component.plist"
@@ -43,7 +47,7 @@ package() {
 
   rm -f "$package"
   pkgbuild --root "$root" --component-plist "$work/component.plist" \
-    --identifier "$identifier" --version "$version" --install-location / \
+    --identifier "$identifier" --version "$version" --install-location "$staging" \
     --ownership recommended --scripts "$SRCROOT/Installer/scripts" "$@" "$package"
   echo "package: $package"
   if in_xcode; then

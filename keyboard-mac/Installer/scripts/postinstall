@@ -1,17 +1,35 @@
 #!/bin/sh
-# Runs as root after the app is replaced. The system's list of input sources, which only root
-# rewrites, still describes the old app, so the new copy registers itself as root, then as the
-# logged-in user puts the keyboard back in their input menu, selected if it was before, and
-# starts, since the system's launcher fails to start a replaced input method on its own.
-# Installer registers the app again once this script ends, so a background job repeats the
-# registering a few seconds after the installer's record of this install is written. It never
-# fails the install.
+# Runs as root after Installer puts the new app in a staging folder. It copies the app over the
+# installed one file by file, since the system's launcher keys an input method on its folder and
+# can't start one whose folder was replaced until the user logs out. The system's list of input
+# sources, which only root rewrites, still describes the old app, so the new copy registers
+# itself as root, then as the logged-in user puts the keyboard back in their input menu, selected
+# if it was before, and starts. Installer registers the app again once this script ends, so a
+# background job repeats the registering a few seconds after the installer's record of this
+# install is written. It never fails the install.
 identifier="cc.hafa.inputmethod.AsciiMathUnicode"
+target="$3"
+# the target disk's root, empty for the startup disk
+volume="${target%/}"
+staging="$volume/Library/Application Support/AsciiMathUnicode"
+staged="$staging/Install/AsciiMathUnicode.app"
 app="/Library/Input Methods/AsciiMathUnicode.app"
 binary="$app/Contents/MacOS/AsciiMathUnicode"
 marker="${INSTALLER_TEMP:-}/$identifier.selected"
-target="$3"
 started="$(date +%s)"
+
+if [ -d "$staged" ]; then
+  installed="$volume$app"
+  # --checksum, since a changed file can keep its size and time
+  if [ -d "$installed" ] && ! rsync -a --delete --checksum "$staged/" "$installed/"; then
+    rm -rf "$installed"
+  fi
+  if [ ! -d "$installed" ]; then
+    mkdir -p "$(dirname "$installed")"
+    mv "$staged" "$installed"
+  fi
+fi
+rm -rf "$staging"
 
 # only the disk being installed to has a keyboard to fix
 if [ "$target" = "/" ]; then
