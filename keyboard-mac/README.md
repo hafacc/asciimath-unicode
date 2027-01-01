@@ -27,15 +27,15 @@ Installing
 1. Run `rustup target add x86_64-apple-darwin` once, since Archive builds for both kinds of Mac.
 2. In Xcode, Product › Archive. When it finishes, the installer `build/AsciiMathUnicode-VERSION.pkg` is shown in Finder.
 3. Open the package and follow the installer.
-4. Log out and back in.
-5. The first time, add it in System Settings › Keyboard › Text Input › Edit… › + (it is listed under English) and pick it from the input menu in the menu bar.
+4. The first time, add it in System Settings › Keyboard › Text Input › Edit… › + (it is listed under English) and pick it from the input menu in the menu bar. If it isn't listed, log out and back in once.
+
+An update takes effect at the next login; until then the old version keeps working.
+macOS can't switch a running input method to a new version, and quitting it breaks the text fields already connected to it.
 
 The package puts the app in `/Library/Input Methods`, for every user of the Mac.
-Installer replaces a bundle with a new folder, and macOS can't start an input method whose folder was replaced until you log out, so the package unpacks the app to `/Library/Application Support/AsciiMathUnicode/Install` and its `postinstall` script copies it over the installed app with `rsync`, keeping the folder.
-When it updates the app, it quits the running copy before replacing it and puts the keyboard back in your input menu, still selected if it was.
-To do that the installer runs the new app as root with `--register`, which updates the system-wide list of keyboards that macOS otherwise rewrites only at login, then as you with `--install` (and `--select`), which registers the keyboard for you, disables and enables it again so the input menu and running apps see the new copy, and selects it again if it was selected, and then starts the new app as you, since macOS doesn't start a replaced keyboard by itself.
-Since Installer registers the app again after its scripts end, a background job repeats `--register` and `--install` a few seconds after the install finishes.
-It leaves a copy in your own `~/Library/Input Methods` alone; delete that one yourself, or there will be two.
+Installer replaces a bundle with a new folder, and macOS can't start an input method whose folder was replaced until you log out, so the package unpacks the app to `/Library/Application Support/AsciiMathUnicode/Install` and its `postinstall` script copies it into the installed app with `rsync`, keeping the folder.
+It then runs the new app with `--register`, as root and as you, which adds it to the system's list of keyboards, and leaves the running copy alone.
+The package doesn't touch a copy in your own `~/Library/Input Methods`; delete that one yourself, or there will be two.
 
 The package is made by `Installer/package.sh`, which the scheme runs after Archive.
 Xcode doesn't report whether such a step failed, so if something went wrong it leaves `build/package.log` and opens it.
