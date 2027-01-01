@@ -511,7 +511,7 @@
 			inputFileListPaths = (
 			);
 			inputPaths = (
-				"$(SRCROOT)/../extension/public/am.svg",
+				"$(SRCROOT)/../extension/static/am.svg",
 				"$(SRCROOT)/../extension/am-off.svg",
 			);
 			name = "Render the icons";
@@ -529,7 +529,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -eu\ncd \"$SRCROOT\"\nmkdir -p \"$DERIVED_FILE_DIR\"\nfor size in 16 32 64 128 256 512 1024; do\n  sips -s format png -z $size $size ../extension/public/am.svg \\\n    --out Resources/Assets.xcassets/AppIcon.appiconset/icon_$size.png >/dev/null\ndone\n# the menu bar draws the icon as a template, by its shape alone, so it takes the one-colour form\n# at full strength\nsed 's/ opacity=\"0.6\"//' ../extension/am-off.svg > \"$DERIVED_FILE_DIR/menu.svg\"\nfor size in 16 32; do\n  sips -s format png -z $size $size \"$DERIVED_FILE_DIR/menu.svg\" \\\n    --out \"$DERIVED_FILE_DIR/menu_$size.png\" >/dev/null\ndone\ntiffutil -cathidpicheck \"$DERIVED_FILE_DIR/menu_16.png\" \"$DERIVED_FILE_DIR/menu_32.png\" \\\n  -out Resources/MenuIcon.tiff\n";
+			shellScript = "set -eu\ncd \"$SRCROOT\"\nmkdir -p \"$DERIVED_FILE_DIR\"\nfor size in 16 32 64 128 256 512 1024; do\n  sips -s format png -z $size $size ../extension/static/am.svg \\\n    --out Resources/Assets.xcassets/AppIcon.appiconset/icon_$size.png >/dev/null\ndone\n# the menu bar draws the icon as a template, by its shape alone, so it takes the one-colour form\n# at full strength\nsed 's/ opacity=\"0.6\"//' ../extension/am-off.svg > \"$DERIVED_FILE_DIR/menu.svg\"\nfor size in 16 32; do\n  sips -s format png -z $size $size \"$DERIVED_FILE_DIR/menu.svg\" \\\n    --out \"$DERIVED_FILE_DIR/menu_$size.png\" >/dev/null\ndone\ntiffutil -cathidpicheck \"$DERIVED_FILE_DIR/menu_16.png\" \"$DERIVED_FILE_DIR/menu_32.png\" \\\n  -out Resources/MenuIcon.tiff\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

@@ -58,7 +58,7 @@ By hand, the same is: `killall AsciiMathUnicode`, delete `/Library/Input Methods
 Icons
 -----
 
-Each build renders the app icon and the input menu icon from the product's icon, `extension/public/am.svg`, and its one-colour form, `extension/am-off.svg`, with tools that come with macOS.
+Each build renders the app icon and the input menu icon from the product's icon, `extension/static/am.svg`, and its one-colour form, `extension/am-off.svg`, with tools that come with macOS.
 The rendered files land under `Resources/` and aren't checked in; they are only rendered again when an SVG changes.
 
 Settings
