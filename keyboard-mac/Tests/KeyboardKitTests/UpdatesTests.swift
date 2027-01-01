@@ -85,3 +85,42 @@ private func latestVersion(_ body: String) throws -> Version {
             == "https://github.com/hafacc/asciimath-unicode/releases/latest/download/AsciiMathUnicode.pkg"
     )
 }
+
+private func infoPlist(_ entries: String) -> Data {
+    Data(
+        """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" \
+        "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0"><dict>\(entries)</dict></plist>
+        """.utf8)
+}
+
+@Test func versionComesFromInfoPlist() throws {
+    let data = infoPlist(
+        "<key>CFBundleVersion</key><string>7</string>"
+            + "<key>CFBundleShortVersionString</key><string>0.10.0</string>")
+    #expect(try Version(infoPlist: data) == version("0.10.0"))
+    #expect(Version(infoPlist: infoPlist("<key>CFBundleVersion</key><string>7</string>")) == nil)
+    #expect(
+        Version(infoPlist: infoPlist("<key>CFBundleShortVersionString</key><integer>1</integer>"))
+            == nil)
+    #expect(
+        Version(infoPlist: infoPlist("<key>CFBundleShortVersionString</key><string>next</string>"))
+            == nil)
+    #expect(Version(infoPlist: Data("not a plist".utf8)) == nil)
+}
+
+@Test func versionIsReadFromTheBundleOnDisk() throws {
+    let bundle = FileManager.default.temporaryDirectory.appending(
+        component: "\(UUID().uuidString).app")
+    defer { try? FileManager.default.removeItem(at: bundle) }
+    #expect(Version(bundleAt: bundle) == nil)
+    let contents = bundle.appending(component: "Contents")
+    try FileManager.default.createDirectory(at: contents, withIntermediateDirectories: true)
+    let plist = contents.appending(component: "Info.plist")
+    try infoPlist("<key>CFBundleShortVersionString</key><string>0.5.5</string>").write(to: plist)
+    #expect(try Version(bundleAt: bundle) == version("0.5.5"))
+    try infoPlist("<key>CFBundleShortVersionString</key><string>0.5.6</string>").write(to: plist)
+    #expect(try Version(bundleAt: bundle) == version("0.5.6"))
+}

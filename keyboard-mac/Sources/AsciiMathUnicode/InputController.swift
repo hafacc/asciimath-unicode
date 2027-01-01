@@ -107,13 +107,16 @@ final class InputController: IMKInputController {
         super.deactivateServer(sender)
     }
 
+    /// The input menu's items, made again each time the system draws it so they stay current.
     override func menu() -> NSMenu! {
+        let isWaitingForLogin = MainActor.assumeIsolated { UpdateCheck.isWaitingForLogin }
         let menu = NSMenu()
         menu.addItem(
             withTitle: Copy.settingsMenuItem, action: #selector(showSettings(_:)), keyEquivalent: ""
         )
         menu.addItem(
-            withTitle: Copy.updateMenuItem, action: #selector(checkForUpdates(_:)),
+            withTitle: isWaitingForLogin ? Copy.updateLogoutMenuItem : Copy.updateMenuItem,
+            action: #selector(checkForUpdates(_:)),
             keyEquivalent: ""
         )
         return menu

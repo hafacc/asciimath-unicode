@@ -81,3 +81,36 @@ public enum Updates {
         }
     }
 }
+
+/// The part of an Info.plist that gives the version.
+private struct BundleInfo: Decodable {
+    var version: String
+
+    private enum CodingKeys: String, CodingKey {
+        case version = "CFBundleShortVersionString"
+    }
+}
+
+extension Version {
+    /// Reads `CFBundleShortVersionString` from the contents of an Info.plist.
+    public init?(infoPlist data: Data) {
+        if let info = try? PropertyListDecoder().decode(BundleInfo.self, from: data) {
+            self.init(info.version)
+        } else {
+            return nil
+        }
+    }
+
+    /// Reads the version of the app at `bundleURL` from its Info.plist on disk, as it is now.
+    ///
+    /// `Bundle` reads Info.plist once, so it keeps giving the running version after an update
+    /// replaces the app on disk.
+    public init?(bundleAt bundleURL: URL) {
+        let plist = bundleURL.appending(components: "Contents", "Info.plist")
+        if let data = try? Data(contentsOf: plist) {
+            self.init(infoPlist: data)
+        } else {
+            return nil
+        }
+    }
+}
